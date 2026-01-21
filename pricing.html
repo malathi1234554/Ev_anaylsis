@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EV Analytics | Pricing</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Pricing Specific Styles */
+        .pricing-header {
+            text-align: center;
+            padding: 100px 20px 40px;
+            background: #000000;
+            color: white;
+        }
+
+        .pricing-header h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-header p {
+            color: #9ca3af;
+            font-size: 18px;
+        }
+
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 50px 20px 100px;
+            background: #0e121b;
+        }
+
+        .pricing-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 20px;
+            padding: 40px;
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #6a5cff;
+        }
+
+        .pricing-card.highlight {
+            border: 2px solid #6a5cff;
+            background: #161e2e;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.highlight:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .plan-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 800;
+            color: #6a5cff;
+            margin-bottom: 5px;
+        }
+
+        .duration {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            color: #d1d5db;
+            margin-bottom: 12px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .plan-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6a5cff;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: #6a5cff;
+        }
+
+        .btn-filled {
+            background: linear-gradient(90deg, #6a5cff, #3b82f6);
+            color: white;
+        }
+
+        .btn-filled:hover {
+            opacity: 0.9;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3b82f6;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⚡ <span>EV</span> ANALYTICS</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="pricing.html" class="active">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a href="login.html"><button class="btn">Login</button></a>
+    </nav>
+
+    <div class="pricing-header">
+        <h1>Choose Your Plan</h1>
+        <p>Unlock the power of EV analytics with a plan that suits your needs.</p>
+    </div>
+
+    <div class="pricing-container">
+
+        <!-- FREE PLAN -->
+        <div class="pricing-card">
+            <div class="plan-name">Free Plan</div>
+            <div class="price">₹0</div>
+            <div class="duration">/ Month</div>
+            <ul class="features">
+                <li>Basic EV information (bikes & cars)</li>
+                <li>Brand availability list</li>
+                <li>Model specifications</li>
+                <li>Limited dashboard access</li>
+                <li>Suitable for first-time users</li>
+            </ul>
+            <button class="plan-btn btn-outline" onclick="selectPlan('Free Plan', '₹0')">Get Started</button>
+        </div>
+
+        <!-- STANDARD PLAN -->
+        <div class="pricing-card">
+            <div class="plan-name">Standard Plan</div>
+            <div class="price">₹299</div>
+            <div class="duration">/ Month</div>
+            <ul class="features">
+                <li>Full user dashboard access</li>
+                <li>Vehicle vs Fuel cost comparison</li>
+                <li>Total savings & charging analysis</li>
+                <li>Login & time-spent tracking</li>
+            </ul>
+            <button class="plan-btn btn-outline" onclick="selectPlan('Standard Plan', '₹299')">Subscribe Now</button>
+        </div>
+
+        <!-- PREMIUM PLAN -->
+        <div class="pricing-card highlight">
+            <div class="popular-tag">Most Popular</div>
+            <div class="plan-name">Premium Plan</div>
+            <div class="price">₹599</div>
+            <div class="duration">/ Month</div>
+            <ul class="features">
+                <li>All Standard features</li>
+                <li>Advanced brand/model insights</li>
+                <li>High-selling brand analysis</li>
+                <li>Personalized recommendations</li>
+                <li>Priority new feature access</li>
+            </ul>
+            <button class="plan-btn btn-filled" onclick="selectPlan('Premium Plan', '₹599')">Go Premium</button>
+        </div>
+
+        <!-- ADMIN PLAN -->
+        <div class="pricing-card">
+            <div class="plan-name">Admin / Enterprise</div>
+            <div class="price">₹1,499</div>
+            <div class="duration">/ Month</div>
+            <ul class="features">
+                <li>Full Admin Dashboard Access</li>
+                <li>Industry-level sales analytics</li>
+                <li>Revenue & Interest insights</li>
+                <li>Customer behavior analysis</li>
+                <li>Downloadable business reports</li>
+            </ul>
+            <button class="plan-btn btn-outline" onclick="selectPlan('Admin / Enterprise', '₹1,499')">Contact
+                Sales</button>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT DETAILS SECTION (Hidden by default) -->
+    <div id="payment-section" style="display: none; background: #0e121b; padding: 0 20px 80px;">
+        <div
+            style="max-width: 600px; margin: 0 auto; background: #1f2937; padding: 40px; border-radius: 20px; border: 1px solid #374151; color: white;">
+            <h2
+                style="text-align: center; margin-bottom: 30px; border-bottom: 1px solid #374151; padding-bottom: 15px;">
+                Payment Details</h2>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Selected Plan</label>
+                <div id="pay-plan-name" style="font-size: 20px; font-weight: bold;">-</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Price</label>
+                <div id="pay-plan-price" style="font-size: 24px; color: #6a5cff; font-weight: bold;">₹0</div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Payment Method</label>
+                <select id="pay-method"
+                    style="width: 100%; padding: 12px; background: #374151; border: 1px solid #4b5563; color: white; border-radius: 8px;">
+                    <option value="Credit/Debit Card">Credit/Debit Card</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Net Banking">Net Banking</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Payment Status</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="badge bg-warning text-dark" id="pay-status-badge"
+                        style="padding: 5px 10px; border-radius: 4px; font-weight: bold; background: #f59e0b; color: black;">Pending</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Transaction ID</label>
+                <div id="pay-tx-id" style="font-family: monospace; letter-spacing: 1px;">-</div>
+            </div>
+
+            <button onclick="confirmPayment()"
+                style="width: 100%; padding: 15px; background: #10b981; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer;">
+                Complete Payment & Proceed
+            </button>
+        </div>
+    </div>
+
+    <!-- SCRIPT FOR INTERACTION -->
+    <script>
+        function selectPlan(name, price) {
+            // Show section
+            const section = document.getElementById('payment-section');
+            section.style.display = 'block';
+
+            // Populate details
+            document.getElementById('pay-plan-name').innerText = name;
+            document.getElementById('pay-plan-price').innerText = price;
+
+            // Generate dummy Transaction ID
+            const txId = 'TXN' + Math.floor(Math.random() * 1000000000);
+            document.getElementById('pay-tx-id').innerText = txId;
+
+            // Scroll to section
+            section.scrollIntoView({ behavior: 'smooth' });
+
+            // Store temporarily
+            sessionStorage.setItem('tempPlan', JSON.stringify({
+                name: name,
+                price: price,
+                txId: txId
+            }));
+        }
+
+        function confirmPayment() {
+            const tempPlan = JSON.parse(sessionStorage.getItem('tempPlan'));
+            const method = document.getElementById('pay-method').value;
+
+            if (!tempPlan) return;
+
+            // Save to LocalStorage for Dashboard to read
+            const subscriptionData = {
+                plan: tempPlan.name,
+                price: tempPlan.price,
+                method: method,
+                status: 'Paid',
+                txId: tempPlan.txId,
+                date: new Date().toLocaleDateString()
+            };
+
+            localStorage.setItem('userSubscription', JSON.stringify(subscriptionData));
+
+            alert('Payment Successful!');
+            window.location.href = 'user-dashboard.html';
+        }
+    </script>
+
+
+    <!-- Reuse Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            © 2025 EV Analytics. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+
+</html>

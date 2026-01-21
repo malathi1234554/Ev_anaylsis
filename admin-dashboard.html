@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>EV Analytics | Admin Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #d6d4d4;
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    .navbar {
+      background: #ffffff !important;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .filter-box,
+    .kpi-card,
+    .chart-card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .kpi-card h6 {
+      font-size: 13px;
+      color: #6c757d;
+    }
+
+    .kpi-card h2 {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    canvas {
+      max-height: 260px;
+    }
+
+
+    .analysis-card {
+      max-width: 720px;
+      /* controls overall size */
+      margin: auto;
+    }
+
+    .analysis-card .card-body {
+      font-size: 20px;
+      /* text size */
+      line-height: 1.5;
+      padding: 20px 32px;
+      /* reduce height */
+
+    }
+
+    .analysis-card ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .analysis-card li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar px-4 justify-content-between">
+    <span class="navbar-brand fw-semibold">EV Data Analysis – Admin Dashboard</span>
+    <div class="d-flex gap-2">
+      <a href="index.html" class="btn btn-outline-secondary btn-sm">Home</a>
+      <button class="btn btn-outline-secondary btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container-fluid mt-3">
+
+    <!-- FILTERS -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <div class="filter-box p-2">
+          <label class="form-label">Brand</label>
+          <select id="brandFilter" class="form-select form-select-sm">
+            <option value="All">All</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="filter-box p-2">
+          <label class="form-label">Industry (Category)</label>
+          <select id="categoryFilter" class="form-select form-select-sm">
+            <option value="All">All</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="row g-3 mb-3">
+      <div class="col-md">
+        <div class="kpi-card p-3 text-center">
+          <h6>Total Records</h6>
+          <h2 id="users">0</h2>
+        </div>
+      </div>
+      <div class="col-md">
+        <div class="kpi-card p-3 text-center">
+          <h6>Total Distance (km)</h6>
+          <h2 id="distance">0</h2>
+        </div>
+      </div>
+      <div class="col-md">
+        <div class="kpi-card p-3 text-center">
+          <h6>Total Savings (₹)</h6>
+          <h2 id="savings">0</h2>
+        </div>
+      </div>
+      <div class="col-md">
+        <div class="kpi-card p-3 text-center">
+          <h6>CO₂ Saved (kg)</h6>
+          <h2 id="co2">0</h2>
+        </div>
+      </div>
+      <div class="col-md">
+        <div class="kpi-card p-3 text-center">
+          <h6>Avg Battery Health (%)</h6>
+          <h2 id="battery">0</h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART ROW 1 -->
+    <div class="row g-3 mb-3">
+
+      <div class="col-lg-6">
+        <div class="chart-card h-100">
+          <div class="chart-title">Distance Usage by Purchase Year</div>
+          <div class="p-3">
+            <canvas id="distanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="chart-card h-100">
+          <div class="chart-title">Vehicle Category Distribution</div>
+          <div class="p-3">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3">
+        <div class="chart-card h-100">
+          <div class="chart-title">State-wise Units Sold</div>
+          <div class="p-3">
+            <canvas id="stateChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CHART ROW 2 -->
+    <div class="row g-3 mb-3">
+
+      <div class="col-lg-6">
+        <div class="chart-card h-100">
+          <div class="chart-title">Units Sold per Year by State</div>
+          <div class="p-3">
+            <canvas id="stateYearChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="chart-card h-100">
+          <div class="chart-title">Sum of Vehicle Price by Purchase Year</div>
+          <div class="p-3">
+            <canvas id="priceYearChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REVENUE ANALYSIS ROW -->
+    <div class="row g-3 mt-1 mb-3">
+      <div class="col-12">
+        <h5 class="text-secondary pb-2 border-bottom">Revenue & Market Analysis</h5>
+      </div>
+      <div class="col-lg-6">
+        <div class="chart-card h-100">
+          <div class="chart-title">Revenue by Brand (High Sales Performance)</div>
+          <div class="p-3">
+            <canvas id="revenueByBrandChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="chart-card h-100">
+          <div class="chart-title">Customer Interest (Units Sold by Brand)</div>
+          <div class="p-3">
+            <canvas id="salesByBrandChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="admin-dashboard.js"></script>
+
+
+  <!-- USER ANALYSIS SECTION -->
+  <div class="row justify-content-center my-4">
+    <div class="col-12">
+      <div class="card chart-card analysis-card text-center">
+        <div class="chart-title">Admin Insights</div>
+        <div class="card-body text-start">
+          <ul>
+            <li>• EV sales are increasing rapidly in urban regions with charging access</li>
+            <li>• SUVs and Sedans dominate due to comfort and long driving range</li>
+            <li>• Higher battery capacity improves satisfaction and adoption</li>
+            <li>• Government subsidies significantly boost affordability</li>
+            <li>• Home charging availability increases ownership</li>
+            <li>• Fleet EVs contribute heavily to total sales volume</li>
+            <li>• EV adoption reduces carbon emissions and supports sustainability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body>
+
+</html>

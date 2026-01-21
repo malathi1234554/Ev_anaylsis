@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>EV Analytics Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      background: #f4f6f9;
+      font-family: Segoe UI, sans-serif;
+    }
+
+    .card {
+      border-radius: 14px;
+    }
+
+    .card-header {
+      font-weight: 600;
+      background: #fff;
+    }
+
+    canvas {
+      max-height: 280px;
+    }
+
+
+    /* USER ANALYSIS – USER DASHBOARD */
+    .user-analysis {
+      max-width: 680px;
+      /* size control */
+      margin: auto;
+    }
+
+    .user-analysis .card-body {
+      font-size: 20px;
+      line-height: 1.5;
+      padding: 18px 30px;
+    }
+
+    .user-analysis ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    .user-analysis li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR WITH LOGOUT -->
+  <nav class="navbar navbar-light bg-white shadow-sm px-4 d-flex justify-content-between">
+    <span class="navbar-brand fw-bold">⚡ EV Analytics Dashboard</span>
+    <div class="d-flex gap-2">
+      <a href="index.html" class="btn btn-outline-primary btn-sm">Home</a>
+      <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container-fluid py-4">
+    <div class="container">
+
+      <h4 class="fw-bold text-center mb-4">(User Dashboard)</h4>
+
+      <!-- BRAND FILTER -->
+      <div class="row mb-4 justify-content-center">
+        <div class="col-md-4">
+          <select id="brandFilter" class="form-select text-center fw-bold"
+            style="border: 2px solid #6a5cff; color: #6a5cff;">
+            <option value="All">Select Brand (All)</option>
+            <option value="Tesla">Tesla</option>
+            <option value="Tata">Tata Motors</option>
+            <option value="Hyundai">Hyundai</option>
+            <option value="MG">MG Motors</option>
+            <option value="Mahindra">Mahindra</option>
+            <option value="Ather">Ather Energy</option>
+            <option value="BYD">BYD</option>
+            <option value="Ola">Ola Electric</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- USER PROFILE & TRACKING -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow-sm p-3 d-flex flex-row justify-content-between align-items-center bg-white">
+            <div class="d-flex align-items-center gap-3">
+              <div
+                style="width:50px; height:50px; background:#e0e7ff; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#6a5cff; font-weight:bold; font-size:20px;">
+                👤
+              </div>
+              <div>
+                <h5 class="mb-0 fw-bold" id="profileEmail">User</h5>
+                <small class="text-muted">Role: <span id="profileRole">STANDARD</span></small>
+              </div>
+            </div>
+
+            <div class="text-end">
+              <small class="text-muted d-block">Time Spent Session</small>
+              <h4 class="mb-0 text-primary" id="timeSpent">0m 0s</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSCRIPTION & PAYMENT DETAILS (Added) -->
+      <div class="row mb-4" id="subscription-section" style="display: none;">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+              <span>Subscription & Payment Details</span>
+              <span class="badge bg-success" id="sub-status-badge">Active</span>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-3">
+                  <small class="text-muted">Current Plan</small>
+                  <h5 class="fw-bold" id="sub-plan">Free Plan</h5>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted">Price</small>
+                  <h5 class="fw-bold text-primary" id="sub-price">₹0</h5>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted">Payment Method</small>
+                  <h5 class="fw-bold" id="sub-method">-</h5>
+                </div>
+                <div class="col-md-3">
+                  <small class="text-muted">Transaction ID</small>
+                  <h5 class="fw-bold text-secondary" id="sub-txid">-</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GET STARTED MODULE ENTRY -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card p-4 text-white" style="background: linear-gradient(135deg, #6a5cff, #22d3ee);">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h2 class="fw-bold">Ready to find your perfect EV?</h2>
+                <p class="mb-0 fs-5">Compare models, check subsidies, and book your vehicle today.</p>
+              </div>
+              <a href="vehicle-selection.html" class="btn btn-light btn-lg fw-bold text-primary px-5">Get Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card text-center p-3">
+            <h4 id="kpi-satisfaction">5.52</h4>
+            <small>Avg Satisfaction</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center p-3">
+            <h4 id="kpi-channel">Corporate</h4>
+            <small>Purchase Channel</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center p-3">
+            <h4 id="kpi-battery">85 kWh</h4>
+            <small>Max Battery</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card text-center p-3">
+            <h4 id="kpi-co2">145M</h4>
+            <small>CO₂ Saved</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 1 -->
+      <div class="row g-4 mb-4">
+
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header">Charging Time by Vehicle Category</div>
+            <div class="card-body">
+              <canvas id="chargingChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header">Battery Capacity Distribution</div>
+            <div class="card-body">
+              <canvas id="batteryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BRAND BAR -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-header">Vehicle Count by Brand</div>
+            <div class="card-body">
+              <canvas id="brandChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONUT -->
+      <div class="row mb-4">
+        <div class="col-md-7">
+          <div class="card shadow-sm">
+            <div class="card-header">Net Price After Subsidy</div>
+            <div class="card-body">
+              <canvas id="priceChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card shadow-sm">
+            <div class="card-header">Category Table</div>
+            <div class="card-body">
+              <table class="table table-bordered">
+                <tr>
+                  <th>Sedan</th>
+                  <td>16bn</td>
+                </tr>
+                <tr>
+                  <th>SUV</th>
+                  <td>11bn</td>
+                </tr>
+                <tr>
+                  <th>Bike</th>
+                  <td>11bn</td>
+                </tr>
+                <tr>
+                  <th>Hatchback</th>
+                  <td>11bn</td>
+                </tr>
+                <tr>
+                  <th>Scooter</th>
+                  <td>11bn</td>
+                </tr>
+                <tr>
+                  <th>Fleet Van</th>
+                  <td>11bn</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOGOUT FUNCTION -->
+  <script>
+    function logout() {
+      const loginTime = localStorage.getItem("loginTime");
+      let msg = "Logged out successfully!";
+
+      if (loginTime) {
+        const diff = Date.now() - parseInt(loginTime);
+        const minutes = Math.floor(diff / 60000);
+        msg += `\nTotal Session Time: ${minutes} minutes.`;
+      }
+
+      alert(msg);
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("userEmail");
+      localStorage.removeItem("role");
+      localStorage.removeItem("loginTime");
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- External JS for Profile & Tracking -->
+  <script src="user-dashboard.js"></script>
+
+  <!-- CHART SCRIPTS -->
+  <script>
+
+  </script>
+
+  <!-- USER ANALYSIS SECTION -->
+  <div class="row justify-content-center my-4">
+    <div class="col-12">
+      <div class="card shadow-sm user-analysis text-center">
+        <div class="card-header fw-bold">
+          User Insights
+        </div>
+        <div class="card-body text-start">
+          <ul>
+            <li>• Users prefer EVs with high driving range and moderate price</li>
+            <li>• Corporate and fleet purchases dominate EV adoption</li>
+            <li>• Battery capacity strongly influences satisfaction</li>
+            <li>• Subsidies improve affordability for users</li>
+            <li>• Charging convenience impacts buying decisions</li>
+            <li>• EV usage helps reduce environmental impact</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
