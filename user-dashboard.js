@@ -1,9 +1,41 @@
-// 🔐 Protect User Dashboard
-if (localStorage.getItem("role") !== "user") {
-  window.location.href = "login.html";
-}
+import { protectRoute } from "./guard.js";
+import { db } from "./firebase-config.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
 
+// 🔐 User Guard (Firebase + Firestore)
+protectRoute('user').then(async (userData) => {
+  console.log("User Verified:", userData.fullName);
+  if (document.getElementById("profileEmail")) document.getElementById("profileEmail").innerText = userData.email;
+  if (document.getElementById("profileRole")) document.getElementById("profileRole").innerText = userData.role.toUpperCase();
 
+  // 🔄 SELF-HEAL: Sync Local Storage Subscription to Firestore if missing
+  const localSub = localStorage.getItem("userSubscription");
+  if (localSub) {
+    try {
+      const sub = JSON.parse(localSub);
+      if (sub.status === 'Paid') {
+        const userRef = doc(db, "users", userData.uid);
+        // We blindly merge local subscription to server to fix any "Free" status vs "Paid" mismatch
+        await setDoc(userRef, {
+          subscription_status: 'active',
+          plan: sub.plan,
+          plan_price: sub.price,
+          transaction_id: sub.txId || sub.methodDetails
+        }, { merge: true });
+        console.log("✅ Subscription Synced to Firestore");
+      }
+    } catch (e) {
+      console.error("Sync Error:", e);
+    }
+  }
+});
+
+// 🔓 Logout
+window.logout = function () {
+  import("./auth.js").then(authModule => {
+    authModule.handleLogout();
+  });
+};
 
 // 💳 Load Subscription Details
 const subData = localStorage.getItem("userSubscription");
@@ -31,7 +63,7 @@ if (document.getElementById("profileRole")) document.getElementById("profileRole
 
 // ⏱ Time Tracking
 function updateTimeSpent() {
-  const loginTime = localStorage.getItem("loginTime");
+  const loginTime = sessionStorage.getItem("loginTime");
   if (loginTime) {
     const now = Date.now();
     const diff = now - parseInt(loginTime);

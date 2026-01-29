@@ -1,3 +1,19 @@
+function togglePassword() {
+  const passwordInput = document.getElementById("password");
+  const eyeOff = document.querySelector(".eye-off");
+  const eyeOn = document.querySelector(".eye-on");
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eyeOff.style.display = "none";
+    eyeOn.style.display = "block";
+  } else {
+    passwordInput.type = "password";
+    eyeOff.style.display = "block";
+    eyeOn.style.display = "none";
+  }
+}
+
 function adminLogin() {
   const email = document.getElementById("username").value.trim().toLowerCase();
   const password = document.getElementById("password").value;
@@ -32,3 +48,4 @@ function adminLogin() {
   // Redirect to admin dashboard
   window.location.href = "admin-dashboard.html";
 }
+

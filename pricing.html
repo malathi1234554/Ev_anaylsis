@@ -145,6 +145,8 @@
             text-transform: uppercase;
         }
     </style>
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 
 <body>
@@ -156,9 +158,14 @@
             <li><a href="about.html">About</a></li>
             <li><a href="pricing.html" class="active">Pricing</a></li>
             <li><a href="contact.html">Contact</a></li>
+            <li id="nav-dashboard-link" class="hidden"><a href="user-dashboard.html">Dashboard</a></li>
         </ul>
-        <a href="login.html"><button class="btn">Login</button></a>
+        <div id="nav-auth-container">
+            <a href="login.html"><button class="btn">Login</button></a>
+        </div>
     </nav>
+
+    <script type="module" src="nav.js"></script>
 
     <div class="pricing-header">
         <h1>Choose Your Plan</h1>
@@ -230,56 +237,92 @@
 
     </div>
 
-    <!-- PAYMENT DETAILS SECTION (Hidden by default) -->
-    <div id="payment-section" style="display: none; background: #0e121b; padding: 0 20px 80px;">
-        <div
-            style="max-width: 600px; margin: 0 auto; background: #1f2937; padding: 40px; border-radius: 20px; border: 1px solid #374151; color: white;">
-            <h2
-                style="text-align: center; margin-bottom: 30px; border-bottom: 1px solid #374151; padding-bottom: 15px;">
-                Payment Details</h2>
+    <!-- PAYMENT DETAILS SECTION (Simplified for Razorpay) -->
+    <div id="payment-section" style="display: none; background: #0e121b; padding: 40px 20px 80px;">
+        <div style="max-width: 600px; margin: 0 auto;">
 
-            <div style="margin-bottom: 20px;">
-                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Selected Plan</label>
-                <div id="pay-plan-name" style="font-size: 20px; font-weight: bold;">-</div>
-            </div>
+            <!-- Payment Summary Card -->
+            <div
+                style="background: linear-gradient(135deg, #1f2937 0%, #111827 100%); padding: 40px; border-radius: 24px; border: 1px solid #374151; color: white; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+                <h2 style="text-align: center; margin-bottom: 8px; font-size: 28px; color: white; font-weight: 800;">
+                    Order Summary
+                </h2>
+                <p style="text-align: center; color: #9ca3af; margin-bottom: 35px; font-size: 14px;">
+                    Secure payment via Razorpay
+                </p>
 
-            <div style="margin-bottom: 20px;">
-                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Price</label>
-                <div id="pay-plan-price" style="font-size: 24px; color: #6a5cff; font-weight: bold;">₹0</div>
-            </div>
+                <!-- Plan Summary Box -->
+                <div
+                    style="background: rgba(15, 23, 42, 0.6); border-radius: 20px; padding: 30px; margin-bottom: 30px; border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div>
+                            <label
+                                style="color: #6a5cff; display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Selected
+                                Plan</label>
+                            <div id="pay-plan-name" style="font-size: 24px; font-weight: 800; color: white;">-</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <label
+                                style="color: #6a5cff; display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 1px;">Amount</label>
+                            <div id="pay-plan-price" style="font-size: 36px; color: #10b981; font-weight: 900;">₹0</div>
+                        </div>
+                    </div>
 
-            <div style="margin-bottom: 20px;">
-                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Payment Method</label>
-                <select id="pay-method"
-                    style="width: 100%; padding: 12px; background: #374151; border: 1px solid #4b5563; color: white; border-radius: 8px;">
-                    <option value="Credit/Debit Card">Credit/Debit Card</option>
-                    <option value="UPI">UPI</option>
-                    <option value="Net Banking">Net Banking</option>
-                </select>
-            </div>
+                    <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 20px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span style="color: #9ca3af;">Reference ID</span>
+                            <span id="pay-tx-id" style="color: #e5e7eb; font-family: monospace;">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #9ca3af;">Status</span>
+                            <span id="pay-status-badge"
+                                style="color: #f59e0b; font-weight: 700; text-transform: uppercase; font-size: 12px;">Waiting
+                                for Payment</span>
+                        </div>
+                    </div>
+                </div>
 
-            <div style="margin-bottom: 20px;">
-                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Payment Status</label>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="badge bg-warning text-dark" id="pay-status-badge"
-                        style="padding: 5px 10px; border-radius: 4px; font-weight: bold; background: #f59e0b; color: black;">Pending</span>
+                <!-- Razorpay Button -->
+                <button id="payment-btn" onclick="processPayment()"
+                    style="width: 100%; padding: 20px; background: linear-gradient(90deg, #6a5cff, #3b82f6); color: white; border: none; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 4px 15px rgba(106, 92, 255, 0.3);">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0110 0v4"></path>
+                    </svg>
+                    <span>Pay Securely with Razorpay</span>
+                </button>
+
+                <!-- Security Badges -->
+                <div
+                    style="display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 30px; opacity: 0.6;">
+                    <span style="font-size: 12px; color: #6b7280; display: flex; align-items: center; gap: 5px;">
+                        🛡️ SSL Secured
+                    </span>
+                    <span style="font-size: 12px; color: #6b7280; display: flex; align-items: center; gap: 5px;">
+                        💳 PCI DSS Compliant
+                    </span>
                 </div>
             </div>
 
-            <div style="margin-bottom: 30px;">
-                <label style="color: #9ca3af; display: block; margin-bottom: 8px;">Transaction ID</label>
-                <div id="pay-tx-id" style="font-family: monospace; letter-spacing: 1px;">-</div>
-            </div>
-
-            <button onclick="confirmPayment()"
-                style="width: 100%; padding: 15px; background: #10b981; color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer;">
-                Complete Payment & Proceed
-            </button>
         </div>
     </div>
 
     <!-- SCRIPT FOR INTERACTION -->
-    <script>
+    <!-- SCRIPT FOR INTERACTION -->
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { doc, updateDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+
+        // Expose functions to global window for HTML onclick attributes
+        window.selectPlan = selectPlan;
+        window.processPayment = processPayment;
+
+        // --- RAZORPAY CONFIGURATION ---
+        const RZP_KEY_ID = 'rzp_test_S7Gb21AIbAKorp'; // Updated with User Key ID
+
         function selectPlan(name, price) {
             // Show section
             const section = document.getElementById('payment-section');
@@ -289,8 +332,8 @@
             document.getElementById('pay-plan-name').innerText = name;
             document.getElementById('pay-plan-price').innerText = price;
 
-            // Generate dummy Transaction ID
-            const txId = 'TXN' + Math.floor(Math.random() * 1000000000);
+            // Generate dummy Transaction ID for internal tracking
+            const txId = 'REF' + Math.floor(Math.random() * 1000000);
             document.getElementById('pay-tx-id').innerText = txId;
 
             // Scroll to section
@@ -300,30 +343,125 @@
             sessionStorage.setItem('tempPlan', JSON.stringify({
                 name: name,
                 price: price,
+                amount: parseInt(price.replace(/[^\d]/g, '')), // Amount in INR
                 txId: txId
             }));
         }
 
-        function confirmPayment() {
+        function processPayment() {
             const tempPlan = JSON.parse(sessionStorage.getItem('tempPlan'));
-            const method = document.getElementById('pay-method').value;
+            if (!tempPlan || tempPlan.amount === 0) {
+                // Handle Free Plan or missing data
+                if (tempPlan && tempPlan.amount === 0) {
+                    finalizeSubscription(tempPlan, 'Free Checkout', 'N/A');
+                }
+                return;
+            }
 
-            if (!tempPlan) return;
+            const paymentBtn = document.getElementById('payment-btn');
+            const statusBadge = document.getElementById('pay-status-badge');
 
-            // Save to LocalStorage for Dashboard to read
+            // 1. Initialize Razorpay Options
+            const options = {
+                "key": RZP_KEY_ID,
+                "amount": tempPlan.amount * 100, // Razorpay expects amount in paise
+                "currency": "INR",
+                "name": "Volt Analytics",
+                "description": `Subscription for ${tempPlan.name}`,
+                "image": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png", // Demo logo
+                "handler": function (response) {
+                    // Success callback
+                    statusBadge.innerText = "SUCCESS";
+                    statusBadge.style.color = "#10b981";
+
+                    finalizeSubscription(tempPlan, 'Razorpay', response.razorpay_payment_id);
+                },
+                "prefill": {
+                    "name": sessionStorage.getItem("userName") || "",
+                    "email": sessionStorage.getItem("userEmail") || ""
+                },
+                "theme": {
+                    "color": "#6a5cff"
+                },
+                "modal": {
+                    "ondismiss": function () {
+                        paymentBtn.disabled = false;
+                        statusBadge.innerText = "Payment Cancelled";
+                        statusBadge.style.color = "#ef4444";
+                    }
+                }
+            };
+
+            // 2. Open Razorpay Checkout Modal
+            const rzp1 = new Razorpay(options);
+
+            rzp1.on('payment.failed', function (response) {
+                statusBadge.innerText = "PAYMENT FAILED";
+                statusBadge.style.color = "#ef4444";
+                console.error("Payment Error:", response.error.description);
+            });
+
+            paymentBtn.disabled = true;
+            statusBadge.innerText = "OPENING CHECKOUT...";
+            statusBadge.style.color = "#3b82f6";
+
+            rzp1.open();
+        }
+
+        async function finalizeSubscription(tempPlan, method, razorId) {
+            // Save subscription data to LocalStorage
             const subscriptionData = {
                 plan: tempPlan.name,
                 price: tempPlan.price,
                 method: method,
+                methodDetails: razorId,
                 status: 'Paid',
-                txId: tempPlan.txId,
-                date: new Date().toLocaleDateString()
+                txId: razorId || tempPlan.txId,
+                date: new Date().toLocaleDateString('en-IN'),
+                timestamp: Date.now()
             };
 
             localStorage.setItem('userSubscription', JSON.stringify(subscriptionData));
 
-            alert('Payment Successful!');
-            window.location.href = 'user-dashboard.html';
+            // UPDATE FIRESTORE FOR LOGGED IN USERS
+            const auth = getAuth();
+            const user = auth.currentUser;
+
+            if (user) {
+                try {
+                    const userRef = doc(db, "users", user.uid);
+                    // Create or update user document
+                    await setDoc(userRef, {
+                        subscription_status: 'active',
+                        plan: tempPlan.name,
+                        plan_price: tempPlan.price,
+                        last_payment_date: new Date().toISOString(),
+                        transaction_id: razorId || tempPlan.txId
+                    }, { merge: true });
+                    console.log("Firestore subscription updated");
+                } catch (error) {
+                    console.error("Error updating subscription in Firestore:", error);
+                    alert("Subscription active locally, but failed to sync online. Please contact support.");
+                }
+            } else {
+                // If auth.currentUser is null (might happen if page refreshed and auth not ready), 
+                // try waiting or checking standard storage implies guest or redirect flow
+                console.warn("No user logged in, skipping Firestore update");
+            }
+
+            // Prepare success data for success page
+            const paymentSuccessData = {
+                plan: tempPlan.name,
+                amount: tempPlan.price,
+                txId: razorId || tempPlan.txId,
+                method: method,
+                dateTime: new Date().toLocaleString('en-IN')
+            };
+
+            sessionStorage.setItem('paymentSuccess', JSON.stringify(paymentSuccessData));
+
+            // Redirect to success page
+            window.location.href = 'payment-success.html';
         }
     </script>
 
@@ -333,8 +471,8 @@
         <div class="footer-bottom">
             © 2025 EV Analytics. All rights reserved.
         </div>
-    </footer>
-
+        <!-- DYNAMIC AD POPUP COMPONENT -->
+        <script type="module" src="ad-component.js"></script>
 </body>
 
 </html>

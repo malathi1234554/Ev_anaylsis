@@ -67,12 +67,15 @@
 
 <body>
 
-    <nav class="navbar px-4">
-        <div class="logo">⚡ <span>VOLT</span> CALCULATOR</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
-        </ul>
+    <!-- TOP BAR WITH LOGOUT -->
+    <nav class="navbar navbar-light bg-white shadow-sm px-4 d-flex justify-content-between"
+        style="position: sticky; top: 0; z-index: 1000;">
+        <span class="navbar-brand fw-bold">⚡ EV Savings Calculator</span>
+        <div class="d-flex gap-2">
+            <a href="index.html" class="btn btn-outline-primary btn-sm">Home</a>
+            <button class="btn btn-outline-secondary btn-sm" onclick="goToDashboard()">Dashboard</button>
+            <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+        </div>
     </nav>
 
     <div class="container">
@@ -141,6 +144,46 @@
     </div>
 
     <script>
+        // ========== AUTHENTICATION CHECK ==========
+        // Protect calculator - only accessible after login
+        (function checkAuth() {
+            const role = localStorage.getItem("role");
+            if (!role || (role !== "user" && role !== "admin")) {
+                alert("Please login to access the Calculator");
+                window.location.href = "login.html";
+            }
+        })();
+
+        // ========== LOGOUT FUNCTION ==========
+        function logout() {
+            const loginTime = localStorage.getItem("loginTime");
+            let msg = "Logged out successfully!";
+
+            if (loginTime) {
+                const diff = Date.now() - parseInt(loginTime);
+                const minutes = Math.floor(diff / 60000);
+                msg += `\nTotal Session Time: ${minutes} minutes.`;
+            }
+
+            alert(msg);
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("userEmail");
+            localStorage.removeItem("role");
+            localStorage.removeItem("loginTime");
+            window.location.href = "login.html";
+        }
+
+        // ========== DASHBOARD NAVIGATION ==========
+        function goToDashboard() {
+            const role = localStorage.getItem("role");
+            if (role === "admin") {
+                window.location.href = "admin-dashboard.html";
+            } else {
+                window.location.href = "user-dashboard.html";
+            }
+        }
+
+        // ========== CALCULATOR LOGIC ==========
         let chart;
 
         function calculate() {

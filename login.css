@@ -38,8 +38,7 @@ body {
 .bg {
   position: absolute;
   inset: 0;
-  background: url("https://images.unsplash.com/photo-1617704548623-340376564e68")
-    center / cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1617704548623-340376564e68") center / cover no-repeat;
   filter: brightness(0.35);
 }
 
@@ -52,7 +51,7 @@ body {
   backdrop-filter: blur(12px);
   border-radius: 16px;
   color: white;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
   z-index: 1;
 }
 
@@ -77,6 +76,41 @@ input {
   color: white;
   outline: none;
 }
+
+/* Password Wrapper */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  /* Space for the icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+  user-select: none;
+}
+
+.toggle-password:hover {
+  color: #e5e7eb;
+}
+
+.eye-icon {
+  pointer-events: none;
+}
+
 
 /* Button */
 button {
@@ -106,4 +140,50 @@ button:hover {
 .link a {
   color: #38bdf8;
   text-decoration: none;
+}
+
+/* Authentication Enhancements */
+.error-msg {
+  color: #fb7185;
+  font-size: 12px;
+  margin-top: -12px;
+  margin-bottom: 12px;
+  min-height: 15px;
+}
+
+.main-msg {
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 15px;
+  min-height: 20px;
+}
+
+.main-msg.error {
+  color: #fb7185;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
 }

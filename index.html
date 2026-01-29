@@ -14,12 +14,15 @@
       <li><a class="active" href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="pricing.html">Pricing</a></li>
-      <li><a href="calculator.html">Calculator</a></li>
       <li><a href="contact.html">Contact</a></li>
-
+      <li id="nav-dashboard-link" class="hidden"><a href="user-dashboard.html">Dashboard</a></li>
     </ul>
-    <a href="login.html"><button class="btn">Dashboard Login</button></a>
+    <div id="nav-auth-container">
+      <a href="login.html"><button class="btn">Login</button></a>
+    </div>
   </nav>
+
+  <script type="module" src="nav.js"></script>
 
   <section class="section">
     <h1>Powering the <span style="color:#6a5cff">Future</span> of EVs</h1>
@@ -47,7 +50,7 @@
   <!-- WHY EV ANALYTICS -->
 
   <section class="why-section">
-    <h1>Why EV Analytics?</h1>
+    <h1>Why Choose EV Analytics?</h1>
     <p class="why-subtitle">
       Your comprehensive platform for the electric vehicle revolution.
     </p>
@@ -135,3 +138,9 @@
       © 2025 EV Analytics. All rights reserved.
     </div>
   </footer>
+
+  <!-- DYNAMIC AD POPUP COMPONENT -->
+  <script type="module" src="ad-component.js"></script>
+</body>
+
+</html>
